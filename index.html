@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Botot — Jual Sampah Jadi Cuan</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root{
+    --bg:#F7F5F0; --card:#fff; --ink:#0F2419; --green:#2D6A4F; --green-light:#D8F3DC;
+    --orange:#E76F51; --orange-light:#FFE8E0; --yellow:#F4A261; --border:#E8E4D9;
+  }
+  *{font-family:'Plus Jakarta Sans',sans-serif;-webkit-font-smoothing:antialiased;}
+  body{background:var(--bg);color:var(--ink);}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:16px;}
+  .btn{padding:10px 18px;border-radius:10px;font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:6px;transition:all .15s;cursor:pointer;border:none;}
+  .btn-primary{background:var(--green);color:#fff;}
+  .btn-primary:hover{background:#1B4332;}
+  .btn-ghost{background:var(--green-light);color:var(--green);}
+  .tab{padding:12px 18px;border-radius:10px;font-weight:600;font-size:14px;color:#6B7569;display:flex;align-items:center;gap:8px;cursor:pointer;white-space:nowrap;}
+  .tab.active{background:var(--ink);color:#fff;}
+  .tab:not(.active):hover{background:var(--green-light);color:var(--green);}
+  .page{display:none;}
+  .page.active{display:block;animation:fade .25s ease;}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  .chip{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:600;}
+  .chip-green{background:var(--green-light);color:var(--green);}
+  .chip-gray{background:#F0EEE7;color:#6B7569;}
+  .scroll-hide::-webkit-scrollbar{display:none;}
+</style>
+</head>
+<body class="min-h-screen">
+
+<div class="max-w-6xl mx-auto p-5">
+
+  <div class="flex items-center justify-between mb-5">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl bg-[color:var(--green)] flex items-center justify-center text-white font-extrabold text-xl">B</div>
+      <div>
+        <div class="font-extrabold text-lg leading-none">botot</div>
+        <div class="text-xs text-gray-500">Indramayu</div>
+      </div>
+    </div>
+    <div class="flex items-center gap-2">
+      <button class="btn btn-ghost">💰 Rp 247.500</button>
+      <div class="w-10 h-10 rounded-full bg-[color:var(--orange)] flex items-center justify-center text-white font-bold">Q</div>
+    </div>
+  </div>
+
+  <div class="card p-2 flex gap-1 mb-5 overflow-x-auto scroll-hide">
+    <div class="tab active" data-tab="home" onclick="go('home')">🏠 Beranda</div>
+    <div class="tab" data-tab="jual" onclick="go('jual')">📦 Jual Sampah</div>
+    <div class="tab" data-tab="ewaste" onclick="go('ewaste')">📱 E-Waste</div>
+    <div class="tab" data-tab="industri" onclick="go('industri')">🏭 Industri</div>
+    <div class="tab" data-tab="harga" onclick="go('harga')">📊 Harga</div>
+  </div>
+
+  <!-- HOME -->
+  <section id="home" class="page active">
+    <div class="grid md:grid-cols-3 gap-4">
+      <div class="card p-6 md:col-span-2 bg-[color:var(--green)] text-white relative overflow-hidden">
+        <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-white/10 rounded-full"></div>
+        <div class="text-sm opacity-80 mb-2">Sampah di rumah?</div>
+        <h1 class="text-3xl font-extrabold leading-tight mb-4">Foto, kirim,<br>dijemput dalam 2 jam.</h1>
+        <button class="btn bg-white text-[color:var(--green)]" onclick="go('jual')">+ Jual Sekarang</button>
+      </div>
+      <div class="card p-5">
+        <div class="text-xs text-gray-500 mb-1">Penghasilan bulan ini</div>
+        <div class="text-3xl font-extrabold mb-3">Rp 1.2jt</div>
+        <div class="text-sm text-[color:var(--green)] font-semibold">↑ 24% dari bulan lalu</div>
+        <div class="border-t border-[color:var(--border)] my-4"></div>
+        <div class="text-xs text-gray-500">Sampah dialihkan</div>
+        <div class="text-xl font-bold">87 kg</div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-3 gap-3 mt-4">
+      <button class="card p-4 text-left hover:border-[color:var(--green)]" onclick="go('jual')">
+        <div class="text-2xl mb-1">📦</div>
+        <div class="font-bold text-sm">Jual Sampah</div>
+        <div class="text-xs text-gray-500">Rumah tangga</div>
+      </button>
+      <button class="card p-4 text-left hover:border-[color:var(--orange)]" onclick="go('ewaste')">
+        <div class="text-2xl mb-1">📱</div>
+        <div class="font-bold text-sm">Tukar Elektronik</div>
+        <div class="text-xs text-gray-500">HP, laptop, dll</div>
+      </button>
+      <button class="card p-4 text-left hover:border-[color:var(--ink)]" onclick="go('industri')">
+        <div class="text-2xl mb-1">🏭</div>
+        <div class="font-bold text-sm">Lelang Industri</div>
+        <div class="text-xs text-gray-500">B2B</div>
+      </button>
+    </div>
+
+    <div class="card p-5 mt-4">
+      <div class="flex justify-between items-center mb-3">
+        <h3 class="font-bold">Transaksi terakhir</h3>
+        <button class="text-sm text-[color:var(--green)] font-semibold">Lihat semua</button>
+      </div>
+      <div class="space-y-2">
+        <div class="flex items-center gap-3 p-2 hover:bg-[color:var(--bg)] rounded-lg">
+          <div class="w-10 h-10 rounded-lg bg-[color:var(--green-light)] flex items-center justify-center">📄</div>
+          <div class="flex-1"><div class="font-semibold text-sm">Kardus 12 kg</div><div class="text-xs text-gray-500">Pak Joko · 2 jam lalu</div></div>
+          <div class="font-bold text-[color:var(--green)]">+Rp 33.600</div>
+        </div>
+        <div class="flex items-center gap-3 p-2 hover:bg-[color:var(--bg)] rounded-lg">
+          <div class="w-10 h-10 rounded-lg bg-[color:var(--orange-light)] flex items-center justify-center">📱</div>
+          <div class="flex-1"><div class="font-semibold text-sm">HP Samsung A12</div><div class="text-xs text-gray-500">E-Waste Hub · kemarin</div></div>
+          <div class="font-bold text-[color:var(--green)]">+Rp 425.000</div>
+        </div>
+        <div class="flex items-center gap-3 p-2 hover:bg-[color:var(--bg)] rounded-lg">
+          <div class="w-10 h-10 rounded-lg bg-[color:var(--green-light)] flex items-center justify-center">🥤</div>
+          <div class="flex-1"><div class="font-semibold text-sm">Botol PET 8 kg</div><div class="text-xs text-gray-500">Bank Sampah Mawar · 3 hari</div></div>
+          <div class="font-bold text-[color:var(--green)]">+Rp 33.600</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- JUAL -->
+  <section id="jual" class="page">
+    <div class="grid md:grid-cols-5 gap-4">
+      <div class="card p-6 md:col-span-2">
+        <h2 class="font-extrabold text-xl mb-4">Jual sampahmu</h2>
+        <div class="space-y-3">
+          <div>
+            <label class="text-xs font-semibold text-gray-600">Jenis sampah</label>
+            <select class="w-full mt-1 p-3 border border-[color:var(--border)] rounded-lg bg-white">
+              <option>Botol PET — Rp 4.200/kg</option>
+              <option>Kardus — Rp 2.800/kg</option>
+              <option>Besi tua — Rp 5.500/kg</option>
+              <option>Aluminium — Rp 18.000/kg</option>
+              <option>Jelantah — Rp 6.500/L</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-xs font-semibold text-gray-600">Estimasi berat (kg)</label>
+            <input type="number" value="10" class="w-full mt-1 p-3 border border-[color:var(--border)] rounded-lg" />
+          </div>
+          <div class="border-2 border-dashed border-[color:var(--border)] rounded-lg p-6 text-center">
+            <div class="text-3xl mb-1">📷</div>
+            <div class="text-sm text-gray-500">Foto sampahmu</div>
+          </div>
+          <div class="bg-[color:var(--green-light)] p-4 rounded-lg">
+            <div class="text-xs text-[color:var(--green)] font-semibold">ESTIMASI</div>
+            <div class="text-2xl font-extrabold text-[color:var(--green)]">Rp 42.000</div>
+          </div>
+          <button class="btn btn-primary w-full justify-center py-3">🛵 Jemput Sekarang</button>
+        </div>
+      </div>
+
+      <div class="md:col-span-3">
+        <h3 class="font-bold mb-3">Pengepul terdekat</h3>
+        <div class="space-y-3">
+          <div class="card p-4 flex items-center gap-3">
+            <div class="w-12 h-12 rounded-full bg-[color:var(--yellow)] flex items-center justify-center font-bold">PJ</div>
+            <div class="flex-1">
+              <div class="font-bold">Pak Joko</div>
+              <div class="text-xs text-gray-500">⭐ 4.9 · 1.2 km · Bisa jemput sekarang</div>
+            </div>
+            <span class="chip chip-green">● ONLINE</span>
+          </div>
+          <div class="card p-4 flex items-center gap-3">
+            <div class="w-12 h-12 rounded-full bg-[color:var(--orange)] flex items-center justify-center font-bold text-white">BS</div>
+            <div class="flex-1">
+              <div class="font-bold">Bank Sampah Mawar</div>
+              <div class="text-xs text-gray-500">⭐ 4.8 · 2.4 km · Bayar token PLN ⚡</div>
+            </div>
+            <span class="chip chip-green">● ONLINE</span>
+          </div>
+          <div class="card p-4 flex items-center gap-3">
+            <div class="w-12 h-12 rounded-full bg-[color:var(--green)] flex items-center justify-center font-bold text-white">RA</div>
+            <div class="flex-1">
+              <div class="font-bold">Rongsok Asep</div>
+              <div class="text-xs text-gray-500">⭐ 4.7 · 3.1 km · Min 20 kg</div>
+            </div>
+            <span class="chip chip-gray">○ 1 jam lagi</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- E-WASTE -->
+  <section id="ewaste" class="page">
+    <div class="card p-6 bg-[color:var(--ink)] text-white mb-4">
+      <div class="flex items-center justify-between flex-wrap gap-3">
+        <div>
+          <h2 class="text-2xl font-extrabold">📱 Tukar elektronik bekasmu</h2>
+          <div class="text-sm opacity-70">Data terhapus sertifikat NIST 800-88 · Jemput gratis</div>
+        </div>
+        <button class="btn bg-[color:var(--orange)] text-white">+ Daftar Perangkat</button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
+      <button class="card p-4 text-center hover:border-[color:var(--orange)]"><div class="text-3xl">📱</div><div class="font-bold text-sm mt-1">Smartphone</div><div class="text-xs text-[color:var(--green)]">dari Rp 75rb</div></button>
+      <button class="card p-4 text-center hover:border-[color:var(--orange)]"><div class="text-3xl">💻</div><div class="font-bold text-sm mt-1">Laptop</div><div class="text-xs text-[color:var(--green)]">dari Rp 350rb</div></button>
+      <button class="card p-4 text-center hover:border-[color:var(--orange)]"><div class="text-3xl">🔋</div><div class="font-bold text-sm mt-1">Baterai</div><div class="text-xs text-[color:var(--green)]">Rp 12rb/kg</div></button>
+      <button class="card p-4 text-center hover:border-[color:var(--orange)]"><div class="text-3xl">🔌</div><div class="font-bold text-sm mt-1">Kabel/PCB</div><div class="text-xs text-[color:var(--green)]">Rp 35rb/kg</div></button>
+    </div>
+
+    <div class="card p-5">
+      <h3 class="font-bold mb-3">Cek harga HP-mu</h3>
+      <div class="grid md:grid-cols-3 gap-3">
+        <select class="p-3 border border-[color:var(--border)] rounded-lg bg-white"><option>Brand: Samsung</option><option>iPhone</option><option>Xiaomi</option><option>Oppo</option></select>
+        <input class="p-3 border border-[color:var(--border)] rounded-lg" placeholder="Tipe (cth: Galaxy A12)" />
+        <select class="p-3 border border-[color:var(--border)] rounded-lg bg-white"><option>Hidup, layar OK</option><option>Hidup, layar pecah</option><option>Mati total</option></select>
+      </div>
+      <div class="mt-4 flex justify-between items-center bg-[color:var(--orange-light)] p-4 rounded-lg">
+        <div>
+          <div class="text-xs text-[color:var(--orange)] font-semibold">PENAWARAN INSTAN</div>
+          <div class="text-2xl font-extrabold text-[color:var(--orange)]">Rp 425.000</div>
+        </div>
+        <button class="btn btn-primary">Terima & Jemput</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- INDUSTRI -->
+  <section id="industri" class="page">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
+      <div class="card p-4"><div class="text-xs text-gray-500">Lelang aktif</div><div class="text-2xl font-extrabold">47</div></div>
+      <div class="card p-4"><div class="text-xs text-gray-500">Pabrik mitra</div><div class="text-2xl font-extrabold">312</div></div>
+      <div class="card p-4"><div class="text-xs text-gray-500">Volume 30 hari</div><div class="text-2xl font-extrabold">1.840 t</div></div>
+      <div class="card p-4 bg-[color:var(--green)] text-white"><div class="text-xs opacity-80">Nilai 30 hari</div><div class="text-2xl font-extrabold">Rp 8.4M</div></div>
+    </div>
+
+    <div class="card p-5">
+      <div class="flex justify-between items-center mb-4">
+        <h3 class="font-bold">Lelang berlangsung</h3>
+        <button class="btn btn-ghost">+ Buka Lelang</button>
+      </div>
+      <div class="space-y-2">
+        <div class="flex items-center gap-3 p-3 border border-[color:var(--border)] rounded-lg hover:bg-[color:var(--bg)]">
+          <div class="w-12 h-12 rounded-lg bg-[color:var(--green-light)] flex items-center justify-center font-bold text-[color:var(--green)]">Fe</div>
+          <div class="flex-1">
+            <div class="font-bold">Scrap Logam · 12.000 kg</div>
+            <div class="text-xs text-gray-500">PT Astra · Karawang</div>
+          </div>
+          <div class="text-right mr-2">
+            <div class="font-bold">Rp 5.700/kg</div>
+            <div class="text-xs text-[color:var(--orange)] font-semibold">⏱ 2j 14m</div>
+          </div>
+          <button class="btn btn-primary">Bid</button>
+        </div>
+        <div class="flex items-center gap-3 p-3 border border-[color:var(--border)] rounded-lg hover:bg-[color:var(--bg)]">
+          <div class="w-12 h-12 rounded-lg bg-[color:var(--orange-light)] flex items-center justify-center font-bold text-[color:var(--orange)]">PE</div>
+          <div class="flex-1">
+            <div class="font-bold">HDPE Drum · 3.500 kg</div>
+            <div class="text-xs text-gray-500">PT Indofood · Cikampek</div>
+          </div>
+          <div class="text-right mr-2">
+            <div class="font-bold">Rp 8.100/kg</div>
+            <div class="text-xs text-[color:var(--orange)] font-semibold">⏱ 5j 02m</div>
+          </div>
+          <button class="btn btn-primary">Bid</button>
+        </div>
+        <div class="flex items-center gap-3 p-3 border border-[color:var(--border)] rounded-lg hover:bg-[color:var(--bg)]">
+          <div class="w-12 h-12 rounded-lg bg-[color:var(--green-light)] flex items-center justify-center font-bold text-[color:var(--green)]">🪵</div>
+          <div class="flex-1">
+            <div class="font-bold">Palet Kayu · 480 pcs</div>
+            <div class="text-xs text-gray-500">PT Lautan · Tj Priok</div>
+          </div>
+          <div class="text-right mr-2">
+            <div class="font-bold">Rp 28.000/pcs</div>
+            <div class="text-xs text-red-500 font-semibold">⏱ 38m</div>
+          </div>
+          <button class="btn btn-primary">Bid</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HARGA -->
+  <section id="harga" class="page">
+    <div class="flex justify-between items-center mb-4">
+      <div>
+        <h2 class="font-extrabold text-xl">Harga hari ini</h2>
+        <div class="text-xs text-gray-500">Update tiap 15 menit · 312 mitra</div>
+      </div>
+      <button class="btn btn-ghost">🔔 Aktifkan Alert</button>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-4">
+      <div class="card p-5">
+        <h3 class="font-bold mb-3">🥤 Plastik & Kertas</h3>
+        <div class="space-y-2 text-sm">
+          <div class="flex justify-between"><span>Botol PET</span><span class="font-bold">Rp 4.200 <span class="text-[color:var(--green)]">↑</span></span></div>
+          <div class="flex justify-between"><span>HDPE jerigen</span><span class="font-bold">Rp 5.800 <span class="text-[color:var(--green)]">↑</span></span></div>
+          <div class="flex justify-between"><span>PP plastik</span><span class="font-bold">Rp 2.100 <span class="text-red-500">↓</span></span></div>
+          <div class="flex justify-between"><span>Kardus</span><span class="font-bold">Rp 2.800 <span class="text-red-500">↓</span></span></div>
+          <div class="flex justify-between"><span>Koran</span><span class="font-bold">Rp 1.900</span></div>
+        </div>
+      </div>
+      <div class="card p-5 bg-[color:var(--ink)] text-white">
+        <h3 class="font-bold mb-3">⚙️ Logam</h3>
+        <div class="space-y-2 text-sm">
+          <div class="flex justify-between"><span class="opacity-80">Besi tua</span><span class="font-bold">Rp 5.500 ↑</span></div>
+          <div class="flex justify-between"><span class="opacity-80">Aluminium</span><span class="font-bold">Rp 18.000 ↑</span></div>
+          <div class="flex justify-between"><span class="opacity-80">Tembaga</span><span class="font-bold">Rp 95.000 ↑</span></div>
+          <div class="flex justify-between"><span class="opacity-80">Kuningan</span><span class="font-bold">Rp 62.000 ↑</span></div>
+          <div class="flex justify-between"><span class="opacity-80">Seng</span><span class="font-bold">Rp 8.400 ↓</span></div>
+        </div>
+      </div>
+      <div class="card p-5">
+        <h3 class="font-bold mb-3">📱 E-Waste & Lain</h3>
+        <div class="space-y-2 text-sm">
+          <div class="flex justify-between"><span>HP Android</span><span class="font-bold">dari 75rb</span></div>
+          <div class="flex justify-between"><span>Laptop</span><span class="font-bold">dari 350rb</span></div>
+          <div class="flex justify-between"><span>PCB/kg</span><span class="font-bold">Rp 35.000 ↑</span></div>
+          <div class="flex justify-between"><span>Baterai/kg</span><span class="font-bold">Rp 12.000</span></div>
+          <div class="flex justify-between"><span>Jelantah/L</span><span class="font-bold">Rp 6.500 ↑</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+function go(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.querySelector(`.tab[data-tab="${id}"]`)?.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
